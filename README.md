@@ -76,7 +76,7 @@ A comprehensive full-stack web application that revolutionizes the Request for P
 
 ## Project Structure
 
-\`\`\`
+```
 ai-rfp-management-system/
 ├── app/                              # Next.js App Router
 │   ├── api/                          # API Routes
@@ -134,7 +134,7 @@ ai-rfp-management-system/
 ├── tailwind.config.ts                # Tailwind CSS configuration
 ├── tsconfig.json                     # TypeScript configuration
 └── README.md                         # Project documentation
-\`\`\`
+```
 
 ---
 
@@ -286,14 +286,15 @@ ai-rfp-management-system/
 
 This project uses the Vercel AI SDK for seamless AI integration:
 
-\`\`\`typescript
+```typescript
 import { generateText } from "ai"
+import { openai } from "@ai-sdk/openai"
 
 const { text } = await generateText({
-  model: "openai/gpt-4o-mini",
+  model: openai("gpt-4o-mini"),
   prompt: "Your prompt here"
 })
-\`\`\`
+```
 
 ### AI Prompts
 
