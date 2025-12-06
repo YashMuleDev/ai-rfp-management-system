@@ -130,7 +130,7 @@ rfp-management-system/
 
 1. **Clone the repository**
    \`\`\`bash
-   git clone https://github.com/yashmule/rfp-management-system.git
+   git clone https://github.com/YashMuleDev/ai-rfp-management-system.git
    cd rfp-management-system
    \`\`\`
 
@@ -373,4 +373,4 @@ This project is licensed under the MIT License. Feel free to use, modify, and di
 
 Yash Mule - [yash.mule.engineer@gmail.com](mailto:yash.mule.engineer@gmail.com)
 
-Project Link: [https://github.com/yashmule/rfp-management-system](https://github.com/yashmule/rfp-management-system)
+Project Link: [https://github.com/YashMuleDev/ai-rfp-management-system](https://github.com/YashMuleDev/ai-rfp-management-system)
