@@ -77,44 +77,63 @@ A comprehensive full-stack web application that revolutionizes the Request for P
 ## Project Structure
 
 \`\`\`
-rfp-management-system/
-├── app/
-│   ├── api/
-│   │   ├── rfps/
-│   │   │   ├── route.ts              # GET all, POST create RFP
-│   │   │   ├── [id]/route.ts         # GET, PUT, DELETE single RFP
-│   │   │   └── from-text/route.ts    # POST AI-powered RFP generation
-│   │   ├── vendors/
-│   │   │   ├── route.ts              # GET all, POST create vendor
-│   │   │   └── [id]/route.ts         # GET, PUT, DELETE single vendor
+ai-rfp-management-system/
+├── app/                              # Next.js App Router
+│   ├── api/                          # API Routes
+│   │   ├── ai/
+│   │   │   └── compare/route.ts      # POST AI comparison analysis
 │   │   ├── email/
-│   │   │   ├── send/route.ts         # POST send RFP emails
+│   │   │   ├── list/route.ts         # GET sent emails
 │   │   │   ├── receive/route.ts      # POST parse vendor response
-│   │   │   └── list/route.ts         # GET sent emails
+│   │   │   └── send/route.ts         # POST send RFP emails
 │   │   ├── proposals/
-│   │   │   └── by-rfp/[rfpId]/route.ts  # GET proposals for RFP
-│   │   └── ai/
-│   │       └── compare/route.ts      # POST AI comparison analysis
+│   │   │   ├── all/route.ts          # GET all proposals
+│   │   │   └── by-rfp/[rfpId]/route.ts # GET proposals for RFP
+│   │   ├── rfps/
+│   │   │   ├── [id]/route.ts         # GET, PUT, DELETE single RFP
+│   │   │   ├── from-text/route.ts    # POST AI-powered RFP generation
+│   │   │   └── route.ts              # GET all, POST create RFP
+│   │   └── vendors/
+│   │       ├── [id]/route.ts         # GET, PUT, DELETE single vendor
+│   │       └── route.ts              # GET all, POST create vendor
+│   ├── compare/page.tsx              # Proposal comparison page
+│   ├── inbox/page.tsx                # Email inbox page
 │   ├── rfps/
 │   │   ├── create/page.tsx           # Create RFP page
 │   │   └── send/page.tsx             # Send RFP page
 │   ├── vendors/page.tsx              # Vendor management page
-│   ├── inbox/page.tsx                # Email inbox page
-│   ├── compare/page.tsx              # Proposal comparison page
-│   ├── page.tsx                      # Dashboard
+│   ├── globals.css                   # Global styles
 │   ├── layout.tsx                    # Root layout with sidebar
-│   └── globals.css                   # Global styles
-├── components/
+│   └── page.tsx                      # Dashboard
+├── components/                       # React Components
 │   ├── layout/
 │   │   ├── header.tsx                # Page header component
 │   │   └── sidebar.tsx               # Navigation sidebar
-│   └── ui/                           # shadcn/ui components
-├── lib/
-│   ├── types.ts                      # TypeScript interfaces
-│   ├── db.ts                         # In-memory database
+│   ├── theme-provider.tsx            # Theme provider component
+│   └── ui/                           # shadcn/ui components (40+ components)
+├── hooks/                            # Custom React Hooks
+│   ├── use-mobile.ts                 # Mobile detection hook
+│   └── use-toast.ts                  # Toast notification hook
+├── lib/                              # Utility Libraries
 │   ├── ai-prompts.ts                 # AI prompt templates
+│   ├── db.ts                         # In-memory database
+│   ├── types.ts                      # TypeScript interfaces
 │   └── utils.ts                      # Utility functions
-└── README.md
+├── public/                           # Static Assets
+│   ├── icon.svg                      # App icon
+│   └── placeholder images...         # Placeholder images
+├── styles/
+│   └── globals.css                   # Additional global styles
+├── .env.example                      # Environment variables template
+├── .env.local                        # Environment variables (local)
+├── .gitignore                        # Git ignore rules
+├── components.json                   # shadcn/ui configuration
+├── next.config.mjs                   # Next.js configuration
+├── package.json                      # Dependencies and scripts
+├── postcss.config.mjs                # PostCSS configuration
+├── tailwind.config.ts                # Tailwind CSS configuration
+├── tsconfig.json                     # TypeScript configuration
+└── README.md                         # Project documentation
 \`\`\`
 
 ---
